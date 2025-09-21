@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pizza - Figma</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="./sass/main.css" />
+  </head>
+  <body>
+    <header class="bg-[#1a0c05] py-4 px-6 fixed w-full mb-[50px]">
+      <div class="max-w-7xl mx-auto flex items-center justify-between">
+        <!-- Logo -->
+        <a href="#" class="text-2xl font-extrabold text-orange-500">
+          pizzashop
+        </a>
+
+        <!-- Nav Links (desktop) -->
+        <nav
+          class="hidden md:flex space-x-8 text-gray-300 font-medium"
+          id="navbar-links"
+        >
+          <a
+            href="#home"
+            class="hover:text-orange-400 relative after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[2px] after:bg-orange-400 after:scale-x-0 hover:after:scale-x-100 after:origin-left after:transition"
+          >
+            Home
+          </a>
+          <a href="#menu" class="hover:text-orange-400">Menu</a>
+          <a href="#events" class="hover:text-orange-400">Events</a>
+          <a href="#about" class="hover:text-orange-400">About us</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center space-x-4">
+          <a
+            href="#login"
+            class="px-5 py-2 bg-gradient-to-r from-orange-500 to-yellow-500 text-white rounded-full font-semibold hover:opacity-80 transition"
+          >
+            Log in
+          </a>
+
+          <!-- Cart Icon -->
+          <button class="text-orange-400 hover:text-orange-500">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-7 h-7"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 9h14l-2-9M9 21a2 2 0 11-4 0 2 2 0 014 0zm10 0a2 2 0 11-4 0 2 2 0 014 0z"
+              />
+            </svg>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button
+            id="menu-btn"
+            class="md:hidden text-orange-400 hover:text-orange-500 focus:outline-none"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-8 h-8"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu (hidden by default) -->
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden px-6 pt-4 pb-6 bg-[#1a0c05] text-gray-300 font-medium"
+      >
+        <a href="#home" class="hover:text-orange-400 block">Home</a>
+        <a href="#menu" class="hover:text-orange-400 block">Menu</a>
+        <a href="#events" class="hover:text-orange-400 block">Events</a>
+        <a href="#about" class="hover:text-orange-400 block">About us</a>
+      </div>
+    </header>
+
+    <script>
+      const menuBtn = document.getElementById("menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+
+      menuBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+    </script>
+
+    <main class="bg-[#210A01]">
+      <section
+        id="home"
+        class="bg-gradient-to-r from-[#2b0d05] to-[#3b1c0e] py-16 px-6 pt-[210px]"
+      >
+        <div
+          class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 items-center"
+        >
+          <!-- Left Side -->
+          <div class="order-2 md:order-1 text-center md:text-left">
+            <h1
+              class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white leading-tight"
+            >
+              The Fastest <br />
+              Pizza <span class="text-orange-400">Delivery</span>
+            </h1>
+
+            <p class="mt-4 text-gray-300 text-sm sm:text-base md:text-lg">
+              We will deliver juicy pizza for your family in 30 minutes, if the
+              courier is late –
+              <span class="text-orange-400 font-semibold">pizza is free!</span>
+            </p>
+
+            <p class="mt-6 text-white font-semibold">Cooking process:</p>
+
+            <!-- Video Preview -->
+            <a
+              href="https://www.youtube.com/watch?v=TVOky6-jhH8&pp=ygUVYmVsbGlzc2ltbyBwaXp6YSBtZW51"
+            >
+              <div
+                class="mt-4 w-48 h-28 mx-auto md:mx-0 rounded-xl overflow-hidden relative shadow-lg"
+              >
+                <img
+                  src="./images/HOME/video.jpg"
+                  alt="Cooking process"
+                  class="w-full h-full object-cover"
+                />
+                <button
+                  class="absolute inset-0 flex items-center justify-center text-orange-500 bg-black/50 hover:bg-black/70 transition"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="w-10 h-10"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+              </div>
+            </a>
+
+            <!-- Buttons -->
+            <div
+              class="mt-6 flex flex-col sm:flex-row gap-4 justify-center md:justify-start"
+            >
+              <a
+                href="#order"
+                class="px-6 py-2 bg-gradient-to-r from-orange-500 to-yellow-500 rounded-full text-white font-semibold hover:opacity-80 transition"
+              >
+                To order
+              </a>
+              <a
+                href="#menu"
+                class="px-6 py-2 border border-orange-400 text-orange-400 rounded-full font-semibold hover:bg-orange-400 hover:text-white transition"
+              >
+                Pizza-Menu
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Side -->
+          <div class="order-1 md:order-2 relative">
+            <img
+              src="./images/HOME/img1.png"
+              alt="Pizza"
+              class="rounded-2xl shadow-xl w-full max-h-[500px] object-cover"
+            />
+
+            <!-- Pizza slice icon -->
+            <img
+              src="./images/HOME/pizza.png"
+              alt="Pizza slice"
+              class="absolute -top-6 right-6 w-14 sm:w-16 animate-bounce"
+            />
+
+            <!-- Fries icon -->
+            <img
+              src="./images/HOME/frii.png"
+              alt="Fries"
+              class="absolute -bottom-8 left-6 w-16 sm:w-20 animate-bounce"
+            />
+          </div>
+        </div>
+        <button id="back-to-top" class="back-to-top">
+          <img src="./images/HOME/back-to-top.svg" alt="" />
+        </button>
+      </section>
+      <!-- aaaaa -->
+      <section id="menu" class="px-4 md:px-8 lg:px-16 py-10">
+        <h1 class="text-4xl font-bold mb-8 text-center text-white">Menu</h1>
+
+        <!-- Filter buttons -->
+        <div class="flex flex-wrap gap-3 mb-8 justify-center">
+          <button
+            class="filter-btn bg-orange-500 px-5 py-2 rounded-full hover:bg-orange-600"
+            data-category="all"
+          >
+            Show All
+          </button>
+          <button
+            class="filter-btn bg-orange-500 px-5 py-2 rounded-full hover:bg-orange-600"
+            data-category="meat"
+          >
+            Meat
+          </button>
+          <button
+            class="filter-btn bg-orange-500 px-5 py-2 rounded-full hover:bg-orange-600"
+            data-category="vegetarian"
+          >
+            Vegetarian
+          </button>
+          <button
+            class="filter-btn bg-orange-500 px-5 py-2 rounded-full hover:bg-orange-600"
+            data-category="sea"
+          >
+            Sea products
+          </button>
+          <button
+            class="filter-btn bg-orange-500 px-5 py-2 rounded-full hover:bg-orange-600"
+            data-category="mushroom"
+          >
+            Mushroom
+          </button>
+        </div>
+
+        <!-- Cards -->
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+        >
+          <!-- Italian -->
+          <div
+            class="card bg-black/40 p-4 rounded-2xl shadow-lg w-full max-w-xs mx-auto"
+            data-category="sea mushroom"
+          >
+            <img
+              src="./images/korzinka/italian.png"
+              class="w-32 sm:w-40 md:w-44 mx-auto mb-3"
+              alt=""
+            />
+            <h2 class="text-xl font-semibold text-white text-center">
+              Italian
+            </h2>
+            <p class="text-sm text-gray-300 text-center">
+              Onion, potato, tomato, mushrooms, cheese, olives
+            </p>
+
+            <!-- Sizes -->
+            <div class="flex gap-2 mt-3 text-white justify-center">
+              <button
+                class="size-btn border px-2 rounded-full"
+                data-price="6.35"
+              >
+                22
+              </button>
+              <button
+                class="size-btn border px-2 rounded-full bg-orange-500"
+                data-price="8.35"
+              >
+                28
+              </button>
+              <button
+                class="size-btn border px-2 rounded-full"
+                data-price="10.35"
+              >
+                33
+              </button>
+            </div>
+
+            <!-- Price and counter -->
+            <div class="flex items-center justify-between mt-4 text-white">
+              <span class="price text-lg font-bold">$<span>8.35</span></span>
+              <div class="flex items-center gap-2">
+                <button
+                  class="decrease px-2 bg-orange-500 rounded-full hover:bg-orange-600"
+                >
+                  -
+                </button>
+                <span class="quantity">1</span>
+                <button
+                  class="increase px-2 bg-orange-500 rounded-full hover:bg-orange-600"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+
+            <button
+              class="text-white w-full bg-gradient-to-r from-orange-500 to-yellow-500 hover:opacity-80 mt-4 py-2 rounded-full"
+            >
+              Order Now
+            </button>
+          </div>
+
+          <!-- Venecia -->
+          <div
+            class="card bg-black/40 p-4 rounded-2xl shadow-lg w-full max-w-xs mx-auto"
+            data-category="vegetarian"
+          >
+            <img
+              src="./images/korzinka/venecia.png"
+              class="w-32 sm:w-40 md:w-44 mx-auto mb-3"
+              alt=""
+            />
+            <h2 class="text-xl font-semibold text-white text-center">
+              Venecia
+            </h2>
+            <p class="text-sm text-gray-300 text-center">
+              Onion, potato, tomato, mushrooms, cheese, olives
+            </p>
+
+            <div class="flex gap-2 mt-3 text-white justify-center">
+              <button
+                class="size-btn border px-2 rounded-full"
+                data-price="5.35"
+              >
+                22
+              </button>
+              <button
+                class="size-btn border px-2 rounded-full bg-orange-500"
+                data-price="7.35"
+              >
+                28
+              </button>
+              <button
+                class="size-btn border px-2 rounded-full"
+                data-price="9.35"
+              >
+                33
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between mt-4 text-white">
+              <span class="price text-lg font-bold">$<span>7.35</span></span>
+              <div class="flex items-center gap-2">
+                <button
+                  class="decrease px-2 bg-orange-500 rounded-full hover:bg-orange-600"
+                >
+                  -
+                </button>
+                <span class="quantity">1</span>
+                <button
+                  class="increase px-2 bg-orange-500 rounded-full hover:bg-orange-600"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+
+            <button
+              class="text-white w-full bg-gradient-to-r from-orange-500 to-yellow-500 hover:opacity-80 mt-4 py-2 rounded-full"
+            >
+              Order Now
+            </button>
+          </div>
+
+          <!-- Meat -->
+          <div
+            class="card bg-black/40 p-4 rounded-2xl shadow-lg w-full max-w-xs mx-auto"
+            data-category="meat"
+          >
+            <img
+              src="./images/korzinka/meat.png"
+              class="w-32 sm:w-40 md:w-44 mx-auto mb-3"
+              alt=""
+            />
+            <h2 class="text-xl font-semibold text-white text-center">Meat</h2>
+            <p class="text-sm text-gray-300 text-center">
+              Onion, potato, tomato, mushrooms, cheese, olives
+            </p>
+
+            <div class="flex gap-2 mt-3 text-white justify-center">
+              <button
+                class="size-btn border px-2 rounded-full"
+                data-price="7.35"
+              >
+                22
+              </button>
+              <button
+                class="size-btn border px-2 rounded-full bg-orange-500"
+                data-price="9.35"
+              >
+                28
+              </button>
+              <button
+                class="size-btn border px-2 rounded-full"
+                data-price="11.35"
+              >
+                33
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between mt-4 text-white">
+              <span class="price text-lg font-bold">$<span>9.35</span></span>
+              <div class="flex items-center gap-2">
+                <button
+                  class="decrease px-2 bg-orange-500 rounded-full hover:bg-orange-600"
+                >
+                  -
+                </button>
+                <span class="quantity">1</span>
+                <button
+                  class="increase px-2 bg-orange-500 rounded-full hover:bg-orange-600"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+
+            <button
+              class="text-white w-full bg-gradient-to-r from-orange-500 to-yellow-500 hover:opacity-80 mt-4 py-2 rounded-full"
+            >
+              Order Now
+            </button>
+          </div>
+
+          <!-- Cheese -->
+          <div
+            class="card bg-black/40 p-4 rounded-2xl shadow-lg w-full max-w-xs mx-auto"
+            data-category="mushroom"
+          >
+            <img
+              src="./images/korzinka/cheese.png"
+              class="w-32 sm:w-40 md:w-44 mx-auto mb-3"
+              alt=""
+            />
+            <h2 class="text-xl font-semibold text-white text-center">Cheese</h2>
+            <p class="text-sm text-gray-300 text-center">
+              Onion, potato, tomato, mushrooms, cheese, olives
+            </p>
+
+            <div class="flex gap-2 mt-3 text-white justify-center">
+              <button
+                class="size-btn border px-2 rounded-full"
+                data-price="6.35"
+              >
+                22
+              </button>
+              <button
+                class="size-btn border px-2 rounded-full bg-orange-500"
+                data-price="8.35"
+              >
+                28
+              </button>
+              <button
+                class="size-btn border px-2 rounded-full"
+                data-price="10.35"
+              >
+                33
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between mt-4 text-white">
+              <span class="price text-lg font-bold">$<span>8.35</span></span>
+              <div class="flex items-center gap-2">
+                <button
+                  class="decrease px-2 bg-orange-500 rounded-full hover:bg-orange-600"
+                >
+                  -
+                </button>
+                <span class="quantity">1</span>
+                <button
+                  class="increase px-2 bg-orange-500 rounded-full hover:bg-orange-600"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+
+            <button
+              class="text-white w-full bg-gradient-to-r from-orange-500 to-yellow-500 hover:opacity-80 mt-4 py-2 rounded-full"
+            >
+              Order Now
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- === SCRIPT === -->
+      <script>
+        document.addEventListener("DOMContentLoaded", () => {
+          const cards = document.querySelectorAll(".card");
+          const filterBtns = document.querySelectorAll(".filter-btn");
+
+          // === O‘lcham va narx hisoblash ===
+          cards.forEach((card) => {
+            const sizeBtns = card.querySelectorAll(".size-btn");
+            const priceEl = card.querySelector(".price span");
+            const decreaseBtn = card.querySelector(".decrease");
+            const increaseBtn = card.querySelector(".increase");
+            const quantityEl = card.querySelector(".quantity");
+
+            let currentPrice = parseFloat(priceEl.textContent);
+            let quantity = parseInt(quantityEl.textContent);
+
+            // O'lcham tugmalari
+            sizeBtns.forEach((btn) => {
+              btn.addEventListener("click", () => {
+                sizeBtns.forEach((b) => b.classList.remove("bg-orange-500"));
+                btn.classList.add("bg-orange-500");
+
+                currentPrice = parseFloat(btn.dataset.price);
+                priceEl.textContent = (currentPrice * quantity).toFixed(2);
+              });
+            });
+
+            // Minus tugmasi
+            decreaseBtn.addEventListener("click", () => {
+              if (quantity > 1) {
+                quantity--;
+                quantityEl.textContent = quantity;
+                priceEl.textContent = (currentPrice * quantity).toFixed(2);
+              }
+            });
+
+            // Plus tugmasi
+            increaseBtn.addEventListener("click", () => {
+              quantity++;
+              quantityEl.textContent = quantity;
+              priceEl.textContent = (currentPrice * quantity).toFixed(2);
+            });
+          });
+
+          // === Filter tugmalari ===
+          filterBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const category = btn.dataset.category;
+
+              cards.forEach((card) => {
+                const cardCategories = card.dataset.category.split(" ");
+
+                if (category === "all" || cardCategories.includes(category)) {
+                  card.style.display = "block";
+                } else {
+                  card.style.display = "none";
+                }
+              });
+
+              // Aktiv tugma stilini yangilash
+              filterBtns.forEach((b) =>
+                b.classList.remove("ring-2", "ring-yellow-400")
+              );
+              btn.classList.add("ring-2", "ring-yellow-400");
+            });
+          });
+        });
+      </script>
+      <!-- aaaa -->
+      <section class="pt-[54px] pb-[54px]">
+        <div class="container relative flex justify-center items-center px-4">
+          <img
+            class="rounded-[20px] sm:rounded-[28px] lg:rounded-[34px] w-full max-w-6xl h-[180px] sm:h-[220px] md:h-[260px] lg:h-[286px] object-cover"
+            src="./images/bg-img/most pizza.jpg"
+            alt="home"
+          />
+          <h2
+            class="absolute text-xl sm:text-2xl md:text-4xl lg:text-[43px] font-bold text-white text-center"
+          >
+            MOST POPULAR PIZZA
+          </h2>
+        </div>
+      </section>
+      <!-- aaaaa -->
+      <section class="py-12">
+        <!-- Cards -->
+        <div
+          id="menu"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 container mx-auto px-4"
+        >
+          <!-- Argentina -->
+          <div
+            class="card bg-black/40 p-6 rounded-2xl shadow-lg w-full max-w-sm mx-auto text-center"
+            data-category="sea mushroom"
+          >
+            <img
+              src="./images/korzinka 2x/argentinapizza.png"
+              class="w-32 sm:w-40 mx-auto mb-3"
+              alt=""
+            />
+            <h2 class="text-lg sm:text-xl font-semibold text-white">
+              Argentina
+            </h2>
+            <p class="text-xs sm:text-sm text-gray-300">
+              Onion, potato, tomato, mushrooms, cheese, olives
+            </p>
+
+            <div class="flex gap-2 mt-3 justify-center text-white">
+              <button
+                class="size-btn border px-2 rounded-full"
+                data-price="6.35"
+              >
+                22
+              </button>
+              <button
+                class="size-btn border px-2 rounded-full bg-orange-500"
+                data-price="8.35"
+              >
+                28
+              </button>
+              <button
+                class="size-btn border px-2 rounded-full"
+                data-price="10.35"
+              >
+                33
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between mt-4 text-white">
+              <span class="price text-lg font-bold">$<span>8.35</span></span>
+              <div class="flex items-center gap-2">
+                <button
+                  class="decrease px-2 bg-orange-500 rounded-full hover:bg-orange-600"
+                >
+                  -
+                </button>
+                <span class="quantity">1</span>
+                <button
+                  class="increase px-2 bg-orange-500 rounded-full hover:bg-orange-600"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+
+            <button
+              class="text-white w-full bg-gradient-to-r from-orange-500 to-yellow-500 hover:opacity-80 mt-4 py-2 rounded-full"
+            >
+              Order Now
+            </button>
+          </div>
+
+          <!-- Gribnaya -->
+          <div
+            class="card bg-black/40 p-6 rounded-2xl shadow-lg w-full max-w-sm mx-auto text-center"
+            data-category="vegetarian"
+          >
+            <img
+              src="./images/korzinka 2x/gribnaya.png"
+              class="w-32 sm:w-40 mx-auto mb-3"
+              alt=""
+            />
+            <h2 class="text-lg sm:text-xl font-semibold text-white">
+              Gribnaya
+            </h2>
+            <p class="text-xs sm:text-sm text-gray-300">
+              Onion, potato, tomato, mushrooms, cheese, olives
+            </p>
+
+            <div class="flex gap-2 mt-3 justify-center text-white">
+              <button
+                class="size-btn border px-2 rounded-full"
+                data-price="5.35"
+              >
+                22
+              </button>
+              <button
+                class="size-btn border px-2 rounded-full bg-orange-500"
+                data-price="7.35"
+              >
+                28
+              </button>
+              <button
+                class="size-btn border px-2 rounded-full"
+                data-price="9.35"
+              >
+                33
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between mt-4 text-white">
+              <span class="price text-lg font-bold">$<span>7.35</span></span>
+              <div class="flex items-center gap-2">
+                <button
+                  class="decrease px-2 bg-orange-500 rounded-full hover:bg-orange-600"
+                >
+                  -
+                </button>
+                <span class="quantity">1</span>
+                <button
+                  class="increase px-2 bg-orange-500 rounded-full hover:bg-orange-600"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+
+            <button
+              class="text-white w-full bg-gradient-to-r from-orange-500 to-yellow-500 hover:opacity-80 mt-4 py-2 rounded-full"
+            >
+              Order Now
+            </button>
+          </div>
+
+          <!-- Tomato -->
+          <div
+            class="card bg-black/40 p-6 rounded-2xl shadow-lg w-full max-w-sm mx-auto text-center"
+            data-category="meat"
+          >
+            <img
+              src="./images/korzinka 2x/tomato.png"
+              class="w-32 sm:w-40 mx-auto mb-3"
+              alt=""
+            />
+            <h2 class="text-lg sm:text-xl font-semibold text-white">Tomato</h2>
+            <p class="text-xs sm:text-sm text-gray-300">
+              Onion, potato, tomato, mushrooms, cheese, olives
+            </p>
+
+            <div class="flex gap-2 mt-3 justify-center text-white">
+              <button
+                class="size-btn border px-2 rounded-full"
+                data-price="7.35"
+              >
+                22
+              </button>
+              <button
+                class="size-btn border px-2 rounded-full bg-orange-500"
+                data-price="9.35"
+              >
+                28
+              </button>
+              <button
+                class="size-btn border px-2 rounded-full"
+                data-price="11.35"
+              >
+                33
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between mt-4 text-white">
+              <span class="price text-lg font-bold">$<span>9.35</span></span>
+              <div class="flex items-center gap-2">
+                <button
+                  class="decrease px-2 bg-orange-500 rounded-full hover:bg-orange-600"
+                >
+                  -
+                </button>
+                <span class="quantity">1</span>
+                <button
+                  class="increase px-2 bg-orange-500 rounded-full hover:bg-orange-600"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+
+            <button
+              class="text-white w-full bg-gradient-to-r from-orange-500 to-yellow-500 hover:opacity-80 mt-4 py-2 rounded-full"
+            >
+              Order Now
+            </button>
+          </div>
+
+          <!-- Italian x2 -->
+          <div
+            class="card bg-black/40 p-6 rounded-2xl shadow-lg w-full max-w-sm mx-auto text-center"
+            data-category="mushroom"
+          >
+            <img
+              src="./images/korzinka 2x/italian x.png"
+              class="w-32 sm:w-40 mx-auto mb-3"
+              alt=""
+            />
+            <h2 class="text-lg sm:text-xl font-semibold text-white">
+              Italian 2x
+            </h2>
+            <p class="text-xs sm:text-sm text-gray-300">
+              Onion, potato, tomato, mushrooms, cheese, olives
+            </p>
+
+            <div class="flex gap-2 mt-3 justify-center text-white">
+              <button
+                class="size-btn border px-2 rounded-full"
+                data-price="6.35"
+              >
+                22
+              </button>
+              <button
+                class="size-btn border px-2 rounded-full bg-orange-500"
+                data-price="8.35"
+              >
+                28
+              </button>
+              <button
+                class="size-btn border px-2 rounded-full"
+                data-price="10.35"
+              >
+                33
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between mt-4 text-white">
+              <span class="price text-lg font-bold">$<span>8.35</span></span>
+              <div class="flex items-center gap-2">
+                <button
+                  class="decrease px-2 bg-orange-500 rounded-full hover:bg-orange-600"
+                >
+                  -
+                </button>
+                <span class="quantity">1</span>
+                <button
+                  class="increase px-2 bg-orange-500 rounded-full hover:bg-orange-600"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+
+            <button
+              class="text-white w-full bg-gradient-to-r from-orange-500 to-yellow-500 hover:opacity-80 mt-4 py-2 rounded-full"
+            >
+              Order Now
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="events">
+        <div class="text-white py-16 px-4 md:px-8 container mx-auto">
+          <div class="grid gap-8">
+            <!-- Har bir tadbir uchun karta -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <!-- Qanday Pishirishimiz Tadbiri -->
+              <div class="p-4 rounded-lg relative">
+                <img
+                  class="w-full h-48 object-cover rounded-lg mb-4"
+                  src="./images/batafsil/cooking.jpg"
+                  alt="Qanday pishirishimiz"
+                />
+                <div class="absolute top-6 left-6">
+                  <h3 class="text-xl font-semibold mb-4">
+                    HOW WE <br />COOKING
+                  </h3>
+                  <a
+                    href="#"
+                    class="text-orange-500 hover:text-orange-700 font-semibold"
+                    ><button
+                      class="py-[11px] px-[40px] md:px-[83px] border border-[#FF5D29] text-[white] rounded-[36px] hover:bg-[#FF5D29]"
+                    >
+                      More
+                    </button></a
+                  >
+                </div>
+              </div>
+
+              <!-- OUR BLOG -->
+              <div class="p-4 rounded-lg relative">
+                <img
+                  class="w-full h-48 object-cover rounded-lg mb-4"
+                  src="./images/batafsil/our blog.jpg"
+                  alt="Qanday pishirishimiz"
+                />
+                <div class="absolute top-6 left-6">
+                  <h3 class="text-xl font-semibold mb-4">OUR BLOG</h3>
+                  <a
+                    href="#"
+                    class="text-orange-500 hover:text-orange-700 font-semibold"
+                    ><button
+                      class="py-[11px] px-[40px] md:px-[83px] border border-[#FF5D29] text-[white] rounded-[36px] hover:bg-[#FF5D29]"
+                    >
+                      More
+                    </button></a
+                  >
+                </div>
+              </div>
+
+              <!-- Events Title -->
+              <div class="flex flex-col justify-center">
+                <h2
+                  class="text-4xl md:text-[69px] text-end font-extrabold mb-6 md:mb-8"
+                >
+                  Events
+                </h2>
+                <p
+                  class="text-end text-base md:text-lg mb-6 md:mb-12 text-[#A3A3A3]"
+                >
+                  There are regular events in our pizzeria that will allow you
+                  to eat delicious food for a lower price!
+                </p>
+              </div>
+            </div>
+
+            <!-- TWO PIZZA / KITCHEN TOUR -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="p-4 rounded-lg relative">
+                <img
+                  class="w-full h-48 md:h-64 object-cover rounded-lg mb-4"
+                  src="./images/batafsil/twopizza.jpg"
+                  alt="Qanday pishirishimiz"
+                />
+                <div class="absolute top-6 left-6">
+                  <h3 class="text-xl font-semibold mb-4">
+                    TWO PIZZA <br />FOR 1 PRICE
+                  </h3>
+                  <a
+                    href="#"
+                    class="text-orange-500 hover:text-orange-700 font-semibold"
+                    ><button
+                      class="py-[11px] px-[40px] md:px-[83px] border border-[#FF5D29] text-[white] rounded-[36px] hover:bg-[#FF5D29]"
+                    >
+                      More
+                    </button></a
+                  >
+                </div>
+              </div>
+
+              <div class="p-4 rounded-lg relative">
+                <img
+                  class="w-full h-48 md:h-64 object-cover rounded-lg mb-4"
+                  src="./images/batafsil/kitchen tour.jpg"
+                  alt="Qanday pishirishimiz"
+                />
+                <div class="absolute top-6 left-6">
+                  <h3 class="text-xl font-semibold mb-4">KITCHEN <br />TOUR</h3>
+                  <a
+                    href="#"
+                    class="text-orange-500 hover:text-orange-700 font-semibold"
+                    ><button
+                      class="py-[11px] px-[40px] md:px-[83px] border border-[#FF5D29] text-[white] rounded-[36px] hover:bg-[#FF5D29]"
+                    >
+                      More
+                    </button></a
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Pastki qismi -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div class="p-4 rounded-lg relative">
+                <img
+                  class="w-full h-48 object-cover rounded-lg mb-4"
+                  src="./images/batafsil/free cooffe.jpg"
+                  alt="Qanday pishirishimiz"
+                />
+                <div class="absolute top-6 left-6">
+                  <h3 class="text-xl font-semibold mb-4">
+                    FREE COFFEE <br />FOR 3 PIZZA
+                  </h3>
+                  <a href="#">
+                    <button
+                      class="py-[11px] px-[40px] md:px-[83px] border border-[#FF5D29] text-white rounded-[36px] hover:bg-[#FF5D29]"
+                    >
+                      More
+                    </button>
+                  </a>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-lg relative">
+                <img
+                  class="w-full h-48 object-cover rounded-lg mb-4"
+                  src="./images/batafsil/intagram.jpg"
+                  alt="Qanday pishirishimiz"
+                />
+                <div class="absolute top-6 left-6">
+                  <h3 class="text-xl font-semibold mb-4">
+                    OUR <br />INSTAGRAM
+                  </h3>
+                  <a href="#">
+                    <button
+                      class="py-[11px] px-[40px] md:px-[83px] border border-[#FF5D29] text-white rounded-[36px] hover:bg-[#FF5D29]"
+                    >
+                      More
+                    </button>
+                  </a>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-lg relative">
+                <img
+                  class="w-full h-48 object-cover rounded-lg mb-4"
+                  src="./images/batafsil/chose.jpg"
+                  alt="Qanday pishirishimiz"
+                />
+                <div class="absolute top-0 left-0 p-6 w-full rounded-t-lg">
+                  <h3 class="text-xl font-semibold mb-4">
+                    WHERE ARE <br />YOU CHOOSE <br />US?
+                  </h3>
+                  <a href="#">
+                    <button
+                      class="py-[11px] px-[40px] md:px-[83px] border border-[#FF5D29] text-white rounded-[36px] hover:bg-[#FF5D29]"
+                    >
+                      More
+                    </button>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- aaaaaa -->
+
+      <section
+        id="about"
+        class="bg-gradient-to-r from-[#2b0d05] to-[#3b1c0e] py-12 px-4 md:py-16 md:px-6"
+      >
+        <div
+          class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 items-center"
+        >
+          <!-- Left Side -->
+          <div class="order-2 md:order-1">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4">
+              About us
+            </h2>
+            <p class="text-gray-300 mb-6 text-base md:text-lg leading-relaxed">
+              In just a couple of years, we have opened 6 outlets in different
+              cities: Kazan, Chelyabinsk, Ufa, Samara, Izhevsk, and in the
+              future we plan to develop the network in other major cities of
+              Russia.
+            </p>
+
+            <!-- Small Pizza Images -->
+            <div
+              class="mb-6 flex flex-wrap justify-center md:justify-start gap-4"
+            >
+              <img
+                src="./images/bg-img/About us.png"
+                alt="small pizza"
+                class="w-full h-full md:w-full md:h-full rounded-full object-cover"
+              />
+            </div>
+
+            <p class="text-gray-300 text-base md:text-lg leading-relaxed">
+              The kitchen of each point is at least: 400-500 sq. m. meters,
+              hundreds of employees, smoothly performing work in order to
+              receive / prepare / form / deliver customer orders on time.
+            </p>
+          </div>
+
+          <!-- Right Side -->
+          <div class="relative order-1 md:order-2">
+            <img
+              src="./images/bg-img/bigimg.jpg"
+              alt="big pizza"
+              class="rounded-2xl shadow-lg w-full h-auto object-cover"
+            />
+
+            <!-- Pizza icon -->
+            <img
+              src="./images/bg-img/piz.png"
+              alt="pizza icon"
+              class="absolute -top-6 right-4 w-12 md:w-16 animate-bounce"
+            />
+
+            <!-- Fries icon -->
+            <img
+              src="./images/bg-img/fri.png"
+              alt="fries icon"
+              class="absolute -bottom-8 left-4 w-16 md:w-20 animate-bounce"
+            />
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer
+      class="bg-gradient-to-r from-[#1a0d05] to-[#2b1c0f] text-gray-300 py-10 px-6"
+    >
+      <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-5 gap-8">
+        <!-- Logo + Phone -->
+        <div>
+          <h2 class="text-2xl font-bold text-orange-500">pizzashop</h2>
+          <p class="mt-6 text-orange-400 font-semibold">+7 (937) 333-55-33</p>
+        </div>
+
+        <!-- Home -->
+        <div>
+          <h3 class="text-white font-semibold mb-3">Home</h3>
+          <ul class="space-y-2">
+            <li><a href="#" class="hover:text-orange-400">To Order</a></li>
+            <li><a href="#" class="hover:text-orange-400">About us</a></li>
+            <li><a href="#" class="hover:text-orange-400">Events</a></li>
+            <li><a href="#" class="hover:text-orange-400">Menu</a></li>
+          </ul>
+        </div>
+
+        <!-- Events -->
+        <div>
+          <h3 class="text-white font-semibold mb-3">Events</h3>
+          <ul class="space-y-2">
+            <li>
+              <a href="#" class="hover:text-orange-400"
+                >3 Pizza | Free Coffee</a
+              >
+            </li>
+            <li>
+              <a href="#" class="hover:text-orange-400">2 Pizza for 1 Price</a>
+            </li>
+            <li><a href="#" class="hover:text-orange-400">Kitchen Tour</a></li>
+          </ul>
+        </div>
+
+        <!-- Menu -->
+        <div>
+          <h3 class="text-white font-semibold mb-3">Menu</h3>
+          <ul class="space-y-2">
+            <li><a href="#" class="hover:text-orange-400">Show All</a></li>
+            <li><a href="#" class="hover:text-orange-400">Seaproducts</a></li>
+            <li><a href="#" class="hover:text-orange-400">Vegan</a></li>
+            <li><a href="#" class="hover:text-orange-400">Meat</a></li>
+          </ul>
+        </div>
+
+        <!-- About Us -->
+        <div>
+          <h3 class="text-white font-semibold mb-3">About Us</h3>
+          <ul class="space-y-2">
+            <li><a href="#" class="hover:text-orange-400">Our History</a></li>
+            <li><a href="#" class="hover:text-orange-400">Why We?</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Social Icons -->
+      <div class="mt-8 flex justify-between items-center max-w-6xl mx-auto">
+        <p class="text-sm text-gray-400">
+          &copy; 2025 pizzashop. All rights reserved.
+        </p>
+        <div class="flex space-x-4 text-orange-500 text-xl">
+          <a
+            href="https://instagram.com"
+            target="_blank"
+            aria-label="Instagram"
+            class="hover:text-orange-400"
+          >
+            <!-- Instagram Icon -->
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="currentColor"
+              class="w-5 h-5"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zm4.5 3a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 2a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm5-2a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"
+              />
+            </svg>
+          </a>
+          <a
+            href="https://twitter.com"
+            target="_blank"
+            aria-label="Twitter"
+            class="hover:text-orange-400"
+          >
+            <!-- Twitter Icon -->
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="currentColor"
+              class="w-5 h-5"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M19.633 7.997c.014.2.014.401.014.602 0 6.14-4.672 13.214-13.214 13.214A13.144 13.144 0 0 1 0 19.86c.272.032.544.046.83.046a9.31 9.31 0 0 0 5.774-1.989 4.658 4.658 0 0 1-4.346-3.227c.288.045.576.076.878.076.418 0 .836-.056 1.225-.16a4.651 4.651 0 0 1-3.726-4.566v-.059c.619.348 1.33.557 2.086.58a4.648 4.648 0 0 1-2.072-3.873c0-.86.232-1.645.64-2.33a13.204 13.204 0 0 0 9.593 4.868c-.07-.344-.105-.703-.105-1.073a4.652 4.652 0 0 1 8.047-3.18 9.228 9.228 0 0 0 2.95-1.126 4.63 4.63 0 0 1-2.043 2.567 9.3 9.3 0 0 0 2.678-.73 9.741 9.741 0 0 1-2.318 2.404z"
+              />
+            </svg>
+          </a>
+          <a
+            href="https://facebook.com"
+            target="_blank"
+            aria-label="Facebook"
+            class="hover:text-orange-400"
+          >
+            <!-- Facebook Icon -->
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="currentColor"
+              class="w-5 h-5"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M22.675 0h-21.35C.597 0 0 .597 0 1.326v21.348C0 23.403.597 24 1.326 24H12.82V14.709h-3.1v-3.62h3.1V8.413c0-3.066 1.872-4.736 4.605-4.736 1.31 0 2.437.097 2.764.141v3.207l-1.897.001c-1.49 0-1.78.708-1.78 1.747v2.29h3.562l-.464 3.62h-3.098V24h6.077C23.403 24 24 23.403 24 22.674V1.326C24 .597 23.403 0 22.675 0z"
+              />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./js/main.js"></script>
+  </body>
+</html>
