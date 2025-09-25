@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="./sass/main.css" />
   </head>
   <body>
-    <header class="bg-[#1a0c05] py-4 px-6 fixed w-full mb-[50px]">
+    <header class="bg-[#1a0c05] py-4 px-6 fixed w-full mb-[50px] z-10">
       <div class="max-w-7xl mx-auto flex items-center justify-between">
         <!-- Logo -->
         <a href="#" class="text-2xl font-extrabold text-orange-500">
@@ -40,23 +40,93 @@
             Log in
           </a>
 
-          <!-- Cart Icon -->
-          <button class="text-orange-400 hover:text-orange-500">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              class="w-7 h-7"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
+          <!-- Savatcha tugmasi va badge -->
+          <div class="relative">
+            <button
+              id="cart-btn"
+              class="relative focus:outline-none text-orange-400 hover:text-orange-500"
             >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 9h14l-2-9M9 21a2 2 0 11-4 0 2 2 0 014 0zm10 0a2 2 0 11-4 0 2 2 0 014 0z"
-              />
-            </svg>
-          </button>
+              <!-- Cart icon (SVG) -->
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                class="w-8 h-8"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.293-2.586a1 1 0 01.293-1.414L7 9m0 4v6a2 2 0 002 2h6a2 2 0 002-2v-6M7 13h10"
+                />
+              </svg>
+              <span
+                id="cart-count"
+                class="hidden absolute top-0 right-0 bg-red-600 text-white rounded-full text-xs w-5 h-5 flex items-center justify-center"
+                >0</span
+              >
+            </button>
+          </div>
+          <!-- Modal: Forma -->
+          <div
+            id="order-modal"
+            class="hidden fixed inset-0 bg-black/60 flex items-center justify-center z-50"
+          >
+            <div
+              class="bg-white w-full max-w-md p-6 rounded shadow-lg relative"
+            >
+              <h2 class="text-xl font-semibold mb-4 text-gray-800">
+                Buyurtma ma'lumotlari
+              </h2>
+
+              <form id="order-form" class="space-y-4">
+                <div>
+                  <label class="block text-sm font-medium">Ismingiz</label>
+                  <input
+                    type="text"
+                    id="name"
+                    required
+                    class="w-full border border-gray-300 rounded px-3 py-2"
+                  />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium"
+                    >Telefon raqamingiz</label
+                  >
+                  <input
+                    type="tel"
+                    id="phone"
+                    required
+                    class="w-full border border-gray-300 rounded px-3 py-2"
+                  />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium">Manzilingiz</label>
+                  <textarea
+                    id="address"
+                    required
+                    class="w-full border border-gray-300 rounded px-3 py-2"
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  class="w-full bg-green-600 text-white py-2 rounded hover:bg-green-700"
+                >
+                  Buyurtmani yuborish
+                </button>
+              </form>
+
+              <!-- Yopish tugmasi -->
+              <button
+                id="close-form"
+                class="absolute top-2 right-2 text-gray-500 hover:text-black text-xl"
+              >
+                &times;
+              </button>
+            </div>
+          </div>
 
           <!-- Mobile Menu Button -->
           <button
@@ -91,8 +161,75 @@
         <a href="#events" class="hover:text-orange-400 block">Events</a>
         <a href="#about" class="hover:text-orange-400 block">About us</a>
       </div>
+      <!-- -------------- SAVATCHA PANELI ------------ -->
+      <div
+        id="cart-panel"
+        class="fixed top-16 right-4 w-80 bg-gray-900 text-white rounded-lg shadow-lg p-4 z-50 hidden max-h-[60vh] overflow-y-auto"
+      >
+        <h2 class="text-lg font-bold mb-2">Your Cart</h2>
+        <ul id="cart-items" class="space-y-2 text-sm"></ul>
+        <button
+          id="open-form"
+          class="mt-4 w-full bg-orange-500 text-white py-2 rounded hover:bg-orange-600"
+        >
+          Buyurtma berish
+        </button>
+      </div>
     </header>
+    <script>
+      // 🔔 Bildirishnoma funksiyasi
+      function showNotification(message) {
+        const notification = document.getElementById("notification");
+        notification.textContent = message;
+        notification.classList.remove("hidden");
 
+        setTimeout(() => {
+          notification.classList.add("hidden");
+        }, 3000);
+      }
+
+      // Modal forma elementlari
+      const orderModal = document.getElementById("order-modal");
+      const openFormBtn = document.getElementById("open-form");
+      const closeFormBtn = document.getElementById("close-form");
+      const orderForm = document.getElementById("order-form");
+
+      // Formani ochish
+      openFormBtn.addEventListener("click", () => {
+        orderModal.classList.remove("hidden");
+      });
+
+      // Formani yopish
+      closeFormBtn.addEventListener("click", () => {
+        orderModal.classList.add("hidden");
+      });
+
+      // Forma yuborilganda
+      orderForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById("name").value;
+        const phone = document.getElementById("phone").value;
+        const address = document.getElementById("address").value;
+
+        // Foydalanuvchi ma'lumotlarini olish (log qilish mumkin)
+        console.log("Ism:", name);
+        console.log("Telefon:", phone);
+        console.log("Manzil:", address);
+
+        // Formani yopamiz
+        orderModal.classList.add("hidden");
+
+        // Savatchani tozalash
+        cart = [];
+        cartItems.innerHTML = "";
+        cartCount.textContent = "0";
+        cartCount.classList.add("hidden");
+
+        // ✅ Bildirishnoma chiqarish
+        showNotification("✅ Buyurtmangiz qabul qilindi!");
+      });
+    </script>
     <script>
       const menuBtn = document.getElementById("menu-btn");
       const mobileMenu = document.getElementById("mobile-menu");
@@ -243,73 +380,83 @@
           class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
         >
           <!-- Italian -->
-          <div
-            class="card bg-black/40 p-4 rounded-2xl shadow-lg w-full max-w-xs mx-auto"
-            data-category="sea mushroom"
-          >
-            <img
-              src="./images/korzinka/italian.png"
-              class="w-32 sm:w-40 md:w-44 mx-auto mb-3"
-              alt=""
-            />
-            <h2 class="text-xl font-semibold text-white text-center">
-              Italian
-            </h2>
-            <p class="text-sm text-gray-300 text-center">
-              Onion, potato, tomato, mushrooms, cheese, olives
-            </p>
+          <!-- ------------------ KARTALAR (siz yuborgan) ------------------- -->
 
-            <!-- Sizes -->
-            <div class="flex gap-2 mt-3 text-white justify-center">
-              <button
-                class="size-btn border px-2 rounded-full"
-                data-price="6.35"
-              >
-                22
-              </button>
-              <button
-                class="size-btn border px-2 rounded-full bg-orange-500"
-                data-price="8.35"
-              >
-                28
-              </button>
-              <button
-                class="size-btn border px-2 rounded-full"
-                data-price="10.35"
-              >
-                33
-              </button>
-            </div>
+          <div class="">
+            <!-- Bu yerga siz yuborgan kartalar -->
+            <!-- Misol uchun siz yuborgan kartalardan biri -->
+            <div
+              class="card bg-black/40 p-4 rounded-2xl shadow-lg w-full max-w-xs mx-auto"
+              data-category="sea mushroom"
+              data-name="Italian"
+              data-price="8.35"
+            >
+              <img
+                src="./images/korzinka/italian.png"
+                class="w-32 sm:w-40 md:w-44 mx-auto mb-3"
+                alt=""
+              />
+              <h2 class="text-xl font-semibold text-white text-center">
+                Italian
+              </h2>
+              <p class="text-sm text-gray-300 text-center">
+                Onion, potato, tomato, mushrooms, cheese, olives
+              </p>
 
-            <!-- Price and counter -->
-            <div class="flex items-center justify-between mt-4 text-white">
-              <span class="price text-lg font-bold">$<span>8.35</span></span>
-              <div class="flex items-center gap-2">
+              <div class="flex gap-2 mt-3 text-white justify-center">
                 <button
-                  class="decrease px-2 bg-orange-500 rounded-full hover:bg-orange-600"
+                  class="size-btn border px-2 rounded-full"
+                  data-price="6.35"
                 >
-                  -
+                  22
                 </button>
-                <span class="quantity">1</span>
                 <button
-                  class="increase px-2 bg-orange-500 rounded-full hover:bg-orange-600"
+                  class="size-btn border px-2 rounded-full bg-orange-500"
+                  data-price="8.35"
                 >
-                  +
+                  28
+                </button>
+                <button
+                  class="size-btn border px-2 rounded-full"
+                  data-price="10.35"
+                >
+                  33
                 </button>
               </div>
+
+              <div class="flex items-center justify-between mt-4 text-white">
+                <span class="price text-lg font-bold">$<span>8.35</span></span>
+                <div class="flex items-center gap-2">
+                  <button
+                    class="decrease px-2 bg-orange-500 rounded-full hover:bg-orange-600"
+                  >
+                    -
+                  </button>
+                  <span class="quantity">1</span>
+                  <button
+                    class="increase px-2 bg-orange-500 rounded-full hover:bg-orange-600"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+
+              <button
+                class="order-btn text-white w-full bg-gradient-to-r from-orange-500 to-yellow-500 hover:opacity-80 mt-4 py-2 rounded-full"
+              >
+                Order Now
+              </button>
             </div>
 
-            <button
-              class="text-white w-full bg-gradient-to-r from-orange-500 to-yellow-500 hover:opacity-80 mt-4 py-2 rounded-full"
-            >
-              Order Now
-            </button>
+            <!-- Siz yuborgan boshqa kartalar shu tarzda joylashadi -->
           </div>
 
           <!-- Venecia -->
           <div
             class="card bg-black/40 p-4 rounded-2xl shadow-lg w-full max-w-xs mx-auto"
             data-category="vegetarian"
+            data-name="Venecia"
+            data-price="7.35"
           >
             <img
               src="./images/korzinka/venecia.png"
@@ -362,7 +509,7 @@
             </div>
 
             <button
-              class="text-white w-full bg-gradient-to-r from-orange-500 to-yellow-500 hover:opacity-80 mt-4 py-2 rounded-full"
+              class="order-btn text-white w-full bg-gradient-to-r from-orange-500 to-yellow-500 hover:opacity-80 mt-4 py-2 rounded-full"
             >
               Order Now
             </button>
@@ -372,6 +519,8 @@
           <div
             class="card bg-black/40 p-4 rounded-2xl shadow-lg w-full max-w-xs mx-auto"
             data-category="meat"
+            data-name="Meat"
+            data-price="9.35"
           >
             <img
               src="./images/korzinka/meat.png"
@@ -422,7 +571,7 @@
             </div>
 
             <button
-              class="text-white w-full bg-gradient-to-r from-orange-500 to-yellow-500 hover:opacity-80 mt-4 py-2 rounded-full"
+              class="order-btn text-white w-full bg-gradient-to-r from-orange-500 to-yellow-500 hover:opacity-80 mt-4 py-2 rounded-full"
             >
               Order Now
             </button>
@@ -432,6 +581,8 @@
           <div
             class="card bg-black/40 p-4 rounded-2xl shadow-lg w-full max-w-xs mx-auto"
             data-category="mushroom"
+            data-name="Italian"
+            data-price="8.35"
           >
             <img
               src="./images/korzinka/cheese.png"
@@ -482,13 +633,129 @@
             </div>
 
             <button
-              class="text-white w-full bg-gradient-to-r from-orange-500 to-yellow-500 hover:opacity-80 mt-4 py-2 rounded-full"
+              class="order-btn text-white w-full bg-gradient-to-r from-orange-500 to-yellow-500 hover:opacity-80 mt-4 py-2 rounded-full"
             >
               Order Now
             </button>
           </div>
         </div>
       </section>
+
+      <!-- ---------------- JAVASCRIPT ------------------- -->
+      <script>
+        // 🔔 Notification funksiyasi
+        function showNotification(message) {
+          const notification = document.getElementById("notification");
+          notification.textContent = message;
+          notification.classList.remove("hidden");
+
+          setTimeout(() => {
+            notification.classList.add("hidden");
+          }, 3000); // 3 soniyada yo‘qoladi
+        }
+
+        // Kartalardagi o'lchamni tanlash uchun tugmalarni tanlab olish
+        document.querySelectorAll(".card").forEach((card) => {
+          const sizeButtons = card.querySelectorAll(".size-btn");
+          const priceSpan = card.querySelector(".price span");
+          const cardPrice = parseFloat(card.getAttribute("data-price"));
+          const quantitySpan = card.querySelector(".quantity");
+
+          sizeButtons.forEach((btn) => {
+            btn.addEventListener("click", () => {
+              sizeButtons.forEach((b) => b.classList.remove("bg-orange-500"));
+              btn.classList.add("bg-orange-500");
+
+              const newPrice = btn.getAttribute("data-price");
+              priceSpan.textContent = newPrice;
+              card.setAttribute("data-price", newPrice);
+            });
+          });
+
+          // + va - tugmalari
+          const decreaseBtn = card.querySelector(".decrease");
+          const increaseBtn = card.querySelector(".increase");
+
+          decreaseBtn.addEventListener("click", () => {
+            let quantity = parseInt(quantitySpan.textContent);
+            if (quantity > 1) {
+              quantity--;
+              quantitySpan.textContent = quantity;
+            }
+          });
+
+          increaseBtn.addEventListener("click", () => {
+            let quantity = parseInt(quantitySpan.textContent);
+            quantity++;
+            quantitySpan.textContent = quantity;
+          });
+        });
+
+        // Savatcha elementlarini olish
+        const cartBtn = document.getElementById("cart-btn");
+        const cartCount = document.getElementById("cart-count");
+        const cartPanel = document.getElementById("cart-panel");
+        const cartItems = document.getElementById("cart-items");
+
+        // Savatchadagi mahsulotlar massiv
+        let cart = [];
+
+        // Order Now tugmalari uchun eventlar
+        document.querySelectorAll(".order-btn").forEach((button) => {
+          button.addEventListener("click", () => {
+            const card = button.closest(".card");
+            const name = card.getAttribute("data-name");
+            const price = parseFloat(card.getAttribute("data-price"));
+            const quantity = parseInt(
+              card.querySelector(".quantity").textContent
+            );
+
+            const existingItem = cart.find(
+              (item) => item.name === name && item.price === price
+            );
+
+            if (existingItem) {
+              existingItem.quantity += quantity;
+            } else {
+              cart.push({ name, price, quantity });
+            }
+
+            const totalQuantity = cart.reduce(
+              (sum, item) => sum + item.quantity,
+              0
+            );
+            cartCount.textContent = totalQuantity;
+            cartCount.classList.remove("hidden");
+
+            renderCartItems();
+
+            // Miqdorni 1 ga qaytarish
+            card.querySelector(".quantity").textContent = "1";
+
+            // ✅ alert o‘rniga notification ko‘rsatish
+            showNotification(`${quantity} x ${name} added to cart!`);
+          });
+        });
+
+        // Savatchani ochish/yopish
+        cartBtn.addEventListener("click", () => {
+          cartPanel.classList.toggle("hidden");
+        });
+
+        // Savatchani yangilash
+        function renderCartItems() {
+          cartItems.innerHTML = "";
+
+          cart.forEach((item) => {
+            const li = document.createElement("li");
+            li.classList.add("border-b", "border-gray-700", "pb-2");
+            li.textContent = `${item.name} x${item.quantity} - $${(
+              item.price * item.quantity
+            ).toFixed(2)}`;
+            cartItems.appendChild(li);
+          });
+        }
+      </script>
 
       <!-- === SCRIPT === -->
       <script>
@@ -1190,6 +1457,11 @@
         </div>
       </div>
     </footer>
+    <!-- Notification box -->
+    <div
+      id="notification"
+      class="hidden fixed top-5 right-5 bg-green-600 text-white px-4 py-2 rounded shadow-lg z-50"
+    ></div>
 
     <script src="./js/main.js"></script>
   </body>
